@@ -20,11 +20,13 @@ When this checklist completes, continue to the next repo's checklist — do not 
 - Store listing images/screenshots/mosaics → `/store-creative-optimization`
 - Filling dashboards via Playwright MCP → `/distribution-automation`
 - Keyword/competition/topics/marketplace intelligence → `/discoverability-review`
+- "Get more stars/ratings/reviews" → `/store-reviews`
 
 ## Binding rules
 
 - Data hierarchy: real usage data > locale data > keyword demand > store stats > estimates
 - Every recommendation carries evidence + confidence label
 - Nothing publishes without explicit human approval
+- Store dashboards may be filled with **drafts** at any time, but submitting/uploading/publishing a version is gated by Release-Safety-Standard `/release-governance` — no skill publishes on its own initiative
 - No prompt injection, no fake engagement, no policy-violating terms
 - Keep dated reports — the feedback loop depends on history
