@@ -4,7 +4,7 @@
 
 Work in this repo follows `CHECKLIST.md` at the repo root — run it top to bottom. **This repo is the entry point** of the chain:
 
-`Growth → Browser-Extension-Engineering → Release-Safety → README-Engineering → (loop to Growth)`
+`Growth → Browser-Extension-Engineering → Browser-Extension-QA → Release-Safety → README-Engineering → (loop to Growth)`
 
 When this checklist completes, continue to the next repo's checklist — do not stop at this repo's boundary if the user's goal spans the product lifecycle. Each repo's checklist prescribes its own verification standards.
 
