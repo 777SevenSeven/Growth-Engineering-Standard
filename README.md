@@ -77,9 +77,11 @@ templates/ — report formats (market, localization, seo)
 4. **No manipulation**: no prompt injection, no fake installs/ratings, no keyword stuffing — platform policies and trust are respected.
 5. **Feedback loop**: every published change is measured; failures are recorded as data.
 
-## Relationship to README-Engineering-Standard
+## Relationship to sibling standards
 
-This repo reuses the discoverability intelligence layer (`/discoverability-review` + its references, `research/discoverability-sources.md`) and extends it downstream into execution. README creation/review standards remain in [README-Engineering-Standard](https://github.com/777SevenSeven/README-Engineering-Standard).
+- This repo decides **where to grow** (markets, keywords, listings, creatives).
+- [Browser-Extension-Engineering-Standard](https://github.com/777SevenSeven/Browser-Extension-Engineering-Standard) decides **how well the product is built** (versioning, code-level i18n, accessibility, security, compatibility, testing) — its `/i18n` skill implements the languages this repo's `/internationalization` selects.
+- [README-Engineering-Standard](https://github.com/777SevenSeven/README-Engineering-Standard) decides how the product is **presented** (READMEs, docs). This repo reuses its discoverability intelligence layer (`/discoverability-review` + references, `research/discoverability-sources.md`) and extends it downstream into execution.
 
 ## Status
 
