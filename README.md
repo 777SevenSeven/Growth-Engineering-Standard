@@ -80,7 +80,8 @@ templates/ — report formats (market, localization, seo)
 ## Relationship to sibling standards
 
 - This repo decides **where to grow** (markets, keywords, listings, creatives).
-- [Browser-Extension-Engineering-Standard](https://github.com/777SevenSeven/Browser-Extension-Engineering-Standard) decides **how well the product is built** (versioning, code-level i18n, accessibility, security, compatibility, testing) — its `/i18n` skill implements the languages this repo's `/internationalization` selects.
+- [Browser-Extension-Engineering-Standard](https://github.com/777SevenSeven/Browser-Extension-Engineering-Standard) decides **how well the product is built** (versioning, code-level i18n, accessibility, security, compatibility, testing, product analytics) — its `/i18n` skill implements the languages this repo's `/internationalization` selects.
+- [Release-Safety-Standard](https://github.com/777SevenSeven/Release-Safety-Standard) governs **how changes ship safely** (git workflow, feature flags, release management, rollback, recovery) and consumes this repo's market data for release/experiment decisions.
 - [README-Engineering-Standard](https://github.com/777SevenSeven/README-Engineering-Standard) decides how the product is **presented** (READMEs, docs). This repo reuses its discoverability intelligence layer (`/discoverability-review` + references, `research/discoverability-sources.md`) and extends it downstream into execution.
 
 ## Status
