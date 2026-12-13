@@ -13,6 +13,7 @@ Domain knowledge pack. The core pipeline (`/market-research` → `/international
 - **Platforms**: Chrome Web Store, Edge Add-ons, Firefox AMO, Opera addons — see `platforms.md`
 - **Audiences**: developers, students, privacy-conscious users, shoppers, productivity seekers — see `audience-segments.md`
 - **Discovery**: store search, categories, tags/search-terms fields, related-extension rails, directories/aggregators — see `discovery-sources.md`
+- **Market data**: tiered registry of intelligence sources (Extmap/Extpose/Ext Ops = Tier S; ExtScope/ExtSpot/ExtensionWatch = Tier A; official docs/MDN/GitHub = Tier B) — see `market-data-sources.md`
 - **Competition**: how extension competitors position across stores and GitHub — see `competitor-research.md`
 - **Localization**: which listing fields localize cheaply, language expansion factors — see `localization-strategy.md`
 
