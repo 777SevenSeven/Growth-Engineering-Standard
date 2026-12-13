@@ -1,0 +1,62 @@
+# Growth Engineering Standard
+
+A modular system of Agent Skills that turns product analytics + market intelligence into **international distribution** — deciding where to grow, what to say, and executing listing changes with human approval.
+
+Not a translation tool. A growth operating system for software products (extensions, repos, libraries, apps).
+
+## The pipeline
+
+```
+                 ┌─────────────────────┐
+   CSVs, store   │   market-research   │  Where is demand proven?
+   analytics ───►│  (first-party data) │
+                 └─────────┬───────────┘
+                           ▼
+                 ┌─────────────────────┐
+                 │ internationalization│  Which markets/languages,
+                 │   (orchestrator)    │  in what order, at what scope?
+                 └─────────┬───────────┘
+              ┌────────────┼────────────────┐
+              ▼            ▼                ▼
+   ┌──────────────────┐ ┌──────────────┐ ┌────────────────────────┐
+   │ multilingual-seo │ │ store-optim. │ │ discoverability-review │
+   │ local keywords   │ │ field copy   │ │ GitHub/topics/stores   │
+   └────────┬─────────┘ └──────┬───────┘ └───────────┬────────────┘
+            └──────────────────┼─────────────────────┘
+                               ▼
+                 ┌──────────────────────────┐
+                 │ distribution-automation  │  Playwright MCP fills
+                 │ draft → validate → HUMAN │  fields; never auto-publishes
+                 │ APPROVAL → publish       │
+                 └───────────┬──────────────┘
+                             ▼
+                 measure results ──► back to market-research
+                 (the feedback loop is the product)
+```
+
+## Skills
+
+| Skill | Role |
+|---|---|
+| `/market-research` | First-party analytics → Market Opportunity Score per country/language |
+| `/internationalization` | Orchestrator: market×language matrix, sequencing, localization scope |
+| `/multilingual-seo` | Local-language intent mining → per-market keyword portfolios |
+| `/store-optimization` | Field-by-field listing copy for Chrome/Edge/Firefox, localized |
+| `/distribution-automation` | Playwright MCP form-filling with mandatory human approval gate |
+| `/discoverability-review` | Evidence-based market intelligence: keywords, competition, topics, marketplaces, AI discoverability |
+
+## Non-negotiable rules
+
+1. **Data hierarchy**: real usage data > language/locale data > keyword demand > store stats > estimates. Install country ≠ preferred language.
+2. **Evidence before positioning**: no keyword/market recommendation without observable evidence; label everything `[verified]`/`[estimate]`/`[hypothesis]`.
+3. **Humans publish**: automation prepares and validates; explicit approval required before anything ships.
+4. **No manipulation**: no prompt injection, no fake installs/ratings, no keyword stuffing — platform policies and trust are respected.
+5. **Feedback loop**: every published change is measured; failures are recorded as data.
+
+## Relationship to README-Engineering-Standard
+
+This repo reuses the discoverability intelligence layer (`/discoverability-review` + its references, `research/discoverability-sources.md`) and extends it downstream into execution. README creation/review standards remain in [README-Engineering-Standard](https://github.com/777SevenSeven/README-Engineering-Standard).
+
+## Status
+
+v0.1 — architecture + skills scaffolded. First real run: DevToolsEnabler (Chrome/Edge/Firefox analytics CSVs already available).
