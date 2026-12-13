@@ -33,6 +33,8 @@ For each store, produce the exact text for every field — respecting character 
 
 Per market from `/market-research`: which fields get localized, which stay English (technical terms often do), character-limit impact of longer languages (German/Finnish expand ~30%).
 
+**Package-locale dependency (verified on DevTools Enabler):** the shipped package's `_locales/` determines which languages stores can actually display and update. Dashboard locale selectors may offer *fewer* editable listing locales than the package carries (CWS exposed only pt-BR/hi/en listing fields while the package had 11 locales — name/summary still auto-localize from `_locales` at publish). Before promising localized listings, read the `_locales/` folders of the exact build being published and scope the copy deck to what the package can serve; locales the package lacks will silently fall back to `default_locale`.
+
 ### 4. Compliance check
 
 No keyword stuffing · no misleading claims · version parity with repo · required disclosures present.

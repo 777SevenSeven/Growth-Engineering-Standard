@@ -19,7 +19,7 @@ Automate the mechanical part of distribution — form filling, validation, repor
 
 ### 1. Prepare
 
-Input: approved copy deck from `/store-optimization` + target locales. Confirm target platform(s) and that the user is logged in / provides session.
+Input: approved copy deck from `/store-optimization` + target locales. Confirm target platform(s) and that the user is logged in / provides session. **Cross-check target locales against the package's `_locales/` folders** — a listing locale the package doesn't ship will fall back to `default_locale` or fail store validation; record every mismatch in the change report.
 
 ### 2. Per-platform adapter
 
@@ -33,6 +33,7 @@ Use Playwright MCP to navigate and fill fields. **Never click Publish/Submit/Sen
 
 - Character limits per field
 - Required fields complete per locale
+- Listing locales ⊆ package `_locales/` (or documented exception — store falls back to default locale)
 - No placeholder text, no encoding issues
 - Version/metadata consistency with repo
 
