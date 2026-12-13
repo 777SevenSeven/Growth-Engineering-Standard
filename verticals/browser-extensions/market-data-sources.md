@@ -20,6 +20,7 @@ Tiered registry of external intelligence sources. **Cross-reference multiple sou
 | [ExtScope](https://www.extscope.org/) | Growth rankings, categories, competitors, monetization signals |
 | [ExtSpot](https://www.extspot.com/) | Catalog, developer analysis, extension↔SaaS relationships |
 | [ExtensionWatch](https://extensionwatch.org/) | Cross-store monitoring, popularity/growth, publisher analysis |
+| [Chrome-Stats](https://chrome-stats.com/) | Per-extension stats: users, ratings, weekly-active estimates, growth — detail pages per extension ID (e.g. `chrome-stats.com/d/<extension-id>`) |
 
 ## Tier B — technical/ecosystem knowledge
 
