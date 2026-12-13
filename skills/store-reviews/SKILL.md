@@ -36,9 +36,11 @@ For DevTools Enabler the natural trigger is: **first successful unblock on a sit
 
 | Store | Review surface | Notes |
 |---|---|---|
-| Chrome Web Store | `https://chromewebstore.google.com/detail/<id>/reviews` | No official prompt API — link out or use `chrome.runtime` post-install page |
+| Chrome Web Store | `https://chromewebstore.google.com/detail/<id>/reviews` | No official prompt API — link out or use the lifecycle page (`/onboarding` skill in Engineering Standard) |
 | Edge Add-ons | Partner Center → Ratings & reviews | Similar; check current review URL format |
 | Firefox AMO | `addons.mozilla.org/firefox/addon/<slug>/reviews/` | AMO review guidelines are the strictest — read before implementing |
+
+The install/update lifecycle page (new-tab onboarding + what's-new + social proof + review CTA) is specified in **Browser-Extension-Engineering-Standard `/onboarding`** — implement there; this skill owns the timing/policy/funnel side.
 
 ## Implementation pattern (extension-side)
 
