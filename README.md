@@ -19,11 +19,14 @@ Not a translation tool. A growth operating system for software products (extensi
               ┌────────────┼────────────────┐
               ▼            ▼                ▼
    ┌──────────────────┐ ┌──────────────┐ ┌────────────────────────┐
-   │ multilingual-seo │ │ store-optim. │ │ discoverability-review │
-   │ local keywords   │ │ field copy   │ │ GitHub/topics/stores   │
+   │ multilingual-seo │ │ store-optim. │ │ store-creative-optim.  │
+   │ local keywords   │ │ field copy   │ │ localized visual assets│
    └────────┬─────────┘ └──────┬───────┘ └───────────┬────────────┘
             └──────────────────┼─────────────────────┘
                                ▼
+                 ┌──────────────────────────┐
+                 │ discoverability-review   │  market/keyword intel
+                 └───────────┬──────────────┘
                  ┌──────────────────────────┐
                  │ distribution-automation  │  Playwright MCP fills
                  │ draft → validate → HUMAN │  fields; never auto-publishes
@@ -62,6 +65,7 @@ templates/ — report formats (market, localization, seo)
 | `/internationalization` | Orchestrator: market×language matrix, sequencing, localization scope |
 | `/multilingual-seo` | Local-language intent mining → per-market keyword portfolios |
 | `/store-optimization` | Field-by-field listing copy for Chrome/Edge/Firefox, localized |
+| `/store-creative-optimization` | Conversion-oriented visual assets: copy-first specs, localized mosaics, dimension/format validation |
 | `/distribution-automation` | Playwright MCP form-filling with mandatory human approval gate |
 | `/discoverability-review` | Evidence-based market intelligence: keywords, competition, topics, marketplaces, AI discoverability |
 

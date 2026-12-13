@@ -39,7 +39,7 @@ No keyword stuffing · no misleading claims · version parity with repo · requi
 
 ### 5. Output
 
-Field-by-field copy deck per store per locale + compliance checklist → hand to `/distribution-automation` for entry, or to the user for manual publishing.
+Field-by-field copy deck per store per locale + compliance checklist → hand to `/distribution-automation` for entry, or to the user for manual publishing. Visual assets (screenshots, promo tiles, mosaics) are produced by `/store-creative-optimization`, not here.
 
 ## Prohibited
 

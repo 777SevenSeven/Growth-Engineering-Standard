@@ -9,6 +9,7 @@
 - "Which languages should I support?" / expansion planning → `/internationalization`
 - Localized keywords / "how do users in X search?" → `/multilingual-seo`
 - Store listing copy/fields → `/store-optimization`
+- Store listing images/screenshots/mosaics → `/store-creative-optimization`
 - Filling dashboards via Playwright MCP → `/distribution-automation`
 - Keyword/competition/topics/marketplace intelligence → `/discoverability-review`
 
