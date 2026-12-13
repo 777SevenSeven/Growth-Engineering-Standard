@@ -49,10 +49,31 @@ For DevTools Enabler the natural trigger is: **first successful unblock on a sit
    - "Agora não" must be as easy as "Avaliar"; record dismissal, don't re-ask for 90+ days
 4. Link directly to the store's review section for the *correct* browser/store (detect via `navigator.userAgent` / `browser` API)
 
+## Telemetry is required — ratings are a funnel, not a wish
+
+Star acquisition without measurement is guessing. Before designing prompts, verify the product actually emits the events the funnel needs:
+
+| Funnel stage | Event needed | Typical source |
+|---|---|---|
+| Install | `extension_installed` | `runtime.onInstalled` |
+| Activation | `extension_activated` (first meaningful use per install) | toggle/first VVE |
+| Value delivered | `value_delivered` (the VVE — e.g. successful unblock) | product analytics layer |
+| Prompt shown | `review_prompt_shown` | prompt component |
+| Prompt clicked | `review_prompt_clicked` | link-out handler |
+| Store-side | rating count + average per store | store dashboards / CSV exports |
+
+**Rules:**
+
+- If the extension is zero-telemetry/local-only, say so explicitly and scope the strategy to store-side metrics + local counters — do NOT pretend cross-user funnel data exists.
+- If telemetry exists, it must be privacy-first: anonymous ID, no URLs/hostnames/content, aggregated high-frequency events, documented in the product's analytics doc.
+- The funnel metrics that matter: activation rate (installed→activated), VVE rate (activated→value), prompt→click rate, and review delta per store per period.
+- Low click-through on prompts with high VVE rate = copy/placement problem; low VVE rate = product problem — fix the product before pushing prompts.
+
 ## Measurement
 
 - Baseline: current rating count + average per store (record in the dated report)
 - Track: prompt shown → clicked → (store-side) review count delta at +30/+90 days
+- If telemetry endpoint exists: join `review_prompt_*` events with store review deltas; if not, use store dashboards only and label confidence accordingly
 - Feed results back to `/discoverability-review` — rating count is a ranking input
 - Low ratings with high installs = product problem, not a marketing problem — investigate 1★ review text before pushing prompts harder
 
