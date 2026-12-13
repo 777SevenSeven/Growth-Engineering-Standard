@@ -1,5 +1,13 @@
 # Agent rules — Growth Engineering Standard
 
+## Checklist chain (mandatory handoff)
+
+Work in this repo follows `CHECKLIST.md` at the repo root — run it top to bottom. **This repo is the entry point** of the chain:
+
+`Growth → Browser-Extension-Engineering → Release-Safety → README-Engineering → (loop to Growth)`
+
+When this checklist completes, continue to the next repo's checklist — do not stop at this repo's boundary if the user's goal spans the product lifecycle. Each repo's checklist prescribes its own verification standards.
+
 ## Skill routing
 
 1. Niche unknown → `/niche-detection` first; it selects the `verticals/<niche>/` pack that supplies domain context to all other skills.
