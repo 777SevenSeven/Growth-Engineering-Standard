@@ -34,10 +34,30 @@ Not a translation tool. A growth operating system for software products (extensi
                  (the feedback loop is the product)
 ```
 
+## Architecture — core engine + vertical packs
+
+```
+core skills (skills/)          vertical packs (verticals/)        execution
+─────────────────────          ─────────────────────────          ──────────
+niche-detection ──routes──► browser-extensions (first pack)
+market-research                mobile-apps      (future)
+internationalization           developer-tools  (future)
+multilingual-seo               web-applications (future)
+store-optimization                   │
+                                     ▼ supplies niche context
+                          discoverability-review · distribution-automation
+templates/ — report formats (market, localization, seo)
+```
+
+**Vertical packs are plug-and-play**: each `verticals/<niche>/` folder contains a `SKILL.md` plus domain knowledge (platforms, technical ecosystem, audience segments, competitor patterns, localization strategy, discovery sources). Adding a niche = adding a folder — no core changes.
+
+**Niche detection**: `skills/niche-detection` inspects `manifest.json`, `package.json`, store presence, README and topics to classify the project and select the right pack. Technical architecture ≠ market segment — a Manifest V3 devtools extension is vertical `browser-extensions`, sub-niche `developer-tools`.
+
 ## Skills
 
 | Skill | Role |
 |---|---|
+| `/niche-detection` | Classify project → select vertical pack |
 | `/market-research` | First-party analytics → Market Opportunity Score per country/language |
 | `/internationalization` | Orchestrator: market×language matrix, sequencing, localization scope |
 | `/multilingual-seo` | Local-language intent mining → per-market keyword portfolios |
