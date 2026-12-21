@@ -32,7 +32,13 @@ Agent checklist for market discovery, international growth and store distributio
 - [ ] `/distribution-automation`: forms filled via Playwright MCP → **human approval gate** → publish
 - [ ] Distribution log updated with what was submitted where
 
-## 6. Intelligence loop
+## 6. Measurement layer (feeds the loop)
+
+- [ ] `/telemetry-audit` run on the product → event spec current, privacy gate PASS, verification states honest
+- [ ] Metrics consumed by decisions are `analytics_verified` (not just transport-verified)
+- [ ] Store-side metrics (installs/ratings per store) kept separate from product-event metrics — different units
+
+## 7. Intelligence loop
 
 - [ ] `/discoverability-review`: keyword/competition/topics intelligence refreshed
 - [ ] Results measured post-publish; failures recorded as data for next cycle

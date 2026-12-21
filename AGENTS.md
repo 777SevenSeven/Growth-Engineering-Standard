@@ -21,6 +21,11 @@ When this checklist completes, continue to the next repo's checklist — do not 
 - Filling dashboards via Playwright MCP → `/distribution-automation`
 - Keyword/competition/topics/marketplace intelligence → `/discoverability-review`
 - "Get more stars/ratings/reviews" → `/store-reviews`
+- "Is our analytics/telemetry working?" / audit instrumentation / verify events → `/telemetry-audit`
+
+## Measurement standards
+
+`standards/` holds the vendor-neutral Telemetry & Growth Engineering rules (measurement-principles, telemetry-architecture, event-taxonomy, event-naming, privacy-and-data-minimization, analytics-quality). `/telemetry-audit` enforces them; every product's events live in an `event-specification.yaml` (template in `templates/`).
 
 ## Binding rules
 

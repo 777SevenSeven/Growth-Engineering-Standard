@@ -68,6 +68,23 @@ templates/ — report formats (market, localization, seo)
 | `/store-creative-optimization` | Conversion-oriented visual assets: copy-first specs, localized mosaics, dimension/format validation |
 | `/distribution-automation` | Playwright MCP form-filling with mandatory human approval gate |
 | `/discoverability-review` | Evidence-based market intelligence: keywords, competition, topics, marketplaces, AI discoverability |
+| `/store-reviews` | Legitimate rating acquisition: prompt timing after confirmed value, per-store mechanics, measurement loop |
+| `/telemetry-audit` | Measurement-layer audit: spec-vs-code coverage, privacy gate, transport + analytics verification, M0–M4 maturity |
+
+## Measurement layer (`standards/`)
+
+Normative standards for **Telemetry & Growth Engineering** — vendor-neutral, applicable to extensions, SaaS, APIs and web apps:
+
+| Standard | Governs |
+|---|---|
+| `measurement-principles.md` | Philosophy, five pillars, M0–M4 maturity model |
+| `telemetry-architecture.md` | Event pipeline, queue/flush, identity strategies, reliability |
+| `event-taxonomy.md` | Event categories (lifecycle → reliability) |
+| `event-naming.md` | Naming + property conventions, cardinality budget |
+| `privacy-and-data-minimization.md` | P0 privacy gate — "anonymous ≠ non-identifiable" |
+| `analytics-quality.md` | Three verification states, five quality dimensions |
+
+Contracts & evidence: `templates/event-specification.yaml` (canonical event contract), `templates/analytics-audit-report.md`, `examples/devtools-enabler/event-specification.yaml` (first reference implementation — 4 anonymous events, M1→M2).
 
 ## Non-negotiable rules
 

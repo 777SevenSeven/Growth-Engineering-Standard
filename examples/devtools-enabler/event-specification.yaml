@@ -1,0 +1,102 @@
+schema_version: "1.0"
+
+product:
+  name: "DevTools Enabler"
+  platform: "browser_extension"
+  identity_strategy: "per_batch_random"   # unlinkable by design — see privacy doc
+  transport: "ga4_mp"                      # GA4 Measurement Protocol, built-in endpoint + storage override
+  spec_location: "DevToolsEnabler-audit/docs/product-analytics.md"
+
+# Wire envelope (background.js telemetryBaseProps): v=version, b=browser, l=locale.
+# client_id is random per flush batch — events are unlinkable; no user/session/retention analysis possible.
+
+events:
+  - name: "extension_installed"
+    category: "lifecycle"
+    description: "New install completed (runtime.onInstalled reason=install)."
+    trigger:
+      condition: "chrome.runtime.onInstalled details.reason === 'install'"
+      once_per: "install"
+    properties: {}
+    privacy:
+      contains_personal_data: false
+      contains_url: false
+      contains_page_content: false
+      contains_hostname: false
+    validation: { test_required: true, duplicate_check: true }
+    status: "transport_verified"
+    verification_evidence: "MP endpoint POST returned 204 on 2026-12 test event; GA4 report-level confirmation pending"
+
+  - name: "extension_updated"
+    category: "lifecycle"
+    description: "Extension updated to a new version (onInstalled reason=update; browser self-updates excluded by design)."
+    trigger:
+      condition: "chrome.runtime.onInstalled details.reason === 'update'"
+      once_per: "update"
+    properties: {}
+    privacy:
+      contains_personal_data: false
+      contains_url: false
+      contains_page_content: false
+      contains_hostname: false
+    validation: { test_required: true, duplicate_check: true }
+    status: "transport_verified"
+    verification_evidence: "same transport path as extension_installed"
+
+  - name: "value_delivered"
+    category: "value"
+    description: "Aggregate count of successful protection restorations; emitted every 5 unblocks (VVE milestone)."
+    trigger:
+      condition: "5th LOG_ACTIVITY unblock since last flush (telemetryNoteUnblock counter)"
+      once_per: "milestone"
+    properties:
+      n:
+        type: "integer"
+        required: true
+        note: "wire name 'n'; count of unblocks in this milestone (usually 5)"
+    privacy:
+      contains_personal_data: false
+      contains_url: false
+      contains_page_content: false
+      contains_hostname: false
+      note: "no per-site data — recordBlock stays local in storage.local"
+    validation: { test_required: true, duplicate_check: true }
+    status: "transport_verified"
+    verification_evidence: "same transport path; aggregation logic in background.js telemetryNoteUnblock/Flush"
+
+  - name: "prev_version_rating"
+    category: "feedback"
+    description: "User committed a star rating for the previous version on the what's-new page."
+    trigger:
+      condition: "star click commits rating in onboarding what's-new mode"
+      once_per: "per_version_per_user"   # local flag prevVersionRating prevents re-ask
+    properties:
+      rating:
+        type: "integer"
+        required: true
+        min: 1
+        max: 5
+        wire_name: "n"
+    privacy:
+      contains_personal_data: false
+      contains_url: false
+      contains_page_content: false
+      contains_hostname: false
+    validation: { test_required: true, duplicate_check: true }
+    status: "implemented"   # code path exists (onboarding.js trackEvent → TRACK_EVENT whitelist); transport shares verified path but event not yet observed end-to-end
+    verification_evidence: ""
+
+# Planned — NOT implemented. Each requires decision-use justification before coding.
+planned_events:
+  - name: "extension_activated"
+    category: "activation"
+    description: "First protection enabled on first site — activation anchor for funnel analysis."
+    blocker: "with per_batch_random identity, activation rate is not computable per user; would only yield aggregate counts — justify vs. store-side metrics first"
+  - name: "onboarding_completed"
+    category: "activation"
+    description: "Onboarding/lifecycle page completed or dismissed."
+    blocker: "same identity limitation; also low decision value until retention story exists"
+  - name: "managed_site_action"
+    category: "engagement"
+    description: "Aggregate count of enable/remove actions in Managed sites UI."
+    blocker: "decide if it changes any product decision; if yes, emit aggregated count only (no hostnames)"
