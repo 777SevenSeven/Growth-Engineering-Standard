@@ -1,0 +1,76 @@
+# Event Specification — canonical contract for product telemetry
+# Copy this file to <project>/docs/event-specification.yaml (or agreed location).
+# The spec is the source of truth for docs, implementation, tests and audits.
+# Standards: Growth-Engineering-Standard/standards/{event-taxonomy,event-naming,privacy-and-data-minimization,analytics-quality}.md
+
+schema_version: "1.0"
+
+product:
+  name: "<Product Name>"
+  platform: "browser_extension | web_app | saas | api | mobile_app"
+  identity_strategy: "persistent_id | per_batch_random | none"   # see telemetry-architecture.md §5
+  transport: "ga4_mp | generic_json | provider_sdk | custom"
+
+# Envelope params sent with every event (abbreviated wire names allowed;
+# document mapping in adapter notes).
+envelope:
+  - { name: "v", meaning: "product version", type: "string", required: true }
+  - { name: "b", meaning: "browser/platform", type: "string", required: true }
+  - { name: "l", meaning: "UI locale", type: "string", required: true }
+
+events:
+  - name: "extension_installed"
+    category: "lifecycle"            # lifecycle|acquisition|activation|engagement|value|retention|conversion|feedback|reliability
+    description: "A new install completed."
+
+    trigger:
+      condition: "runtime.onInstalled reason=install"
+      once_per: "install"
+
+    properties:
+      # domain params (spec names); envelope params implicit
+      acquisition_source:
+        type: "string"
+        required: false
+        max_length: 24
+        note: "store/referral slug only — never URLs"
+
+    privacy:
+      contains_personal_data: false
+      contains_url: false
+      contains_page_content: false
+      contains_hostname: false
+
+    validation:
+      test_required: true
+      duplicate_check: true
+
+    status: "planned"                 # planned | implemented | transport_verified | analytics_verified | deprecated
+    verification_evidence: ""         # link/note to audit artifact when verified
+
+  - name: "value_delivered"
+    category: "value"
+    description: "The product's core value promise was delivered (VVE)."
+
+    trigger:
+      condition: "<define the meaningful occurrence — e.g. '5th successful unblock'>"
+      once_per: "milestone"
+
+    properties:
+      milestone_count:
+        type: "integer"
+        required: true
+        note: "aggregated count carried by this event"
+
+    privacy:
+      contains_personal_data: false
+      contains_url: false
+      contains_page_content: false
+      contains_hostname: false
+
+    validation:
+      test_required: true
+      duplicate_check: true
+
+    status: "planned"
+    verification_evidence: ""
