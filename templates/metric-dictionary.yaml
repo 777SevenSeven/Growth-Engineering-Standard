@@ -1,0 +1,67 @@
+# Metric Dictionary — canonical metric definitions
+# One entry per metric. Every metric MUST satisfy the contract in
+# standards/product-metrics.md §1. Status mirrors analytics-quality.md states.
+
+schema_version: "1.0"
+
+metrics:
+  - name: "weekly_installs"
+    dimension: "acquisition"
+    formula: "sum(daily_installs) over 7d"
+    numerator: "store-reported installs"
+    denominator: "n/a (absolute count)"
+    window: "7d rolling"
+    source: "CWS dashboard + AMO stats + Edge Partner Center (reported separately per store)"
+    identity_requirement: "none"
+    limitations: "store reporting lag 24–72h; definitions differ per store; never sum across stores without noting units"
+    verification_state: "analytics_verified"   # store dashboards are authoritative
+    owner: "growth"
+
+  - name: "value_delivered_volume"
+    dimension: "value"
+    formula: "sum(n) over value_delivered events in window"
+    numerator: "unblock milestones (5 per event)"
+    denominator: "n/a"
+    window: "per version, per week"
+    source: "GA4 event value_delivered, param n"
+    identity_requirement: "none (aggregate)"
+    limitations: "transport-verified only until GA4 reports confirm; per-batch IDs prevent per-user rates"
+    verification_state: "transport_verified"
+    owner: "product"
+
+  - name: "rating_average"
+    dimension: "satisfaction"
+    formula: "store-reported average rating"
+    numerator: "sum of ratings"
+    denominator: "rating count"
+    window: "current + delta per release"
+    source: "per-store dashboards"
+    identity_requirement: "none"
+    limitations: "self-selected reviewers; small-n noise on low-volume stores"
+    verification_state: "analytics_verified"
+    owner: "growth"
+
+  - name: "prev_version_rating_distribution"
+    dimension: "satisfaction"
+    formula: "count of prev_version_rating events by rating value (1–5)"
+    numerator: "rating events"
+    denominator: "n/a"
+    window: "per version"
+    source: "GA4 event prev_version_rating, param rating"
+    identity_requirement: "none"
+    limitations: "only users who saw what's-new page; self-selected; implemented but not yet analytics-verified"
+    verification_state: "implemented"
+    owner: "product"
+
+  # Explicitly NOT measurable with current identity strategy — documented so
+  # nobody computes fake versions of them:
+  - name: "activation_rate"
+    dimension: "activation"
+    formula: "users_with_first_value / installs"
+    status: "blocked"
+    blocker: "per_batch_random identity — no user linkage. Would require persistent ID (privacy review) or stay store-side estimate."
+  - name: "retention_d7"
+    dimension: "retention"
+    formula: "users_active_d7 / installs"
+    status: "blocked"
+    blocker: "same identity constraint"

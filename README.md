@@ -70,6 +70,7 @@ templates/ — report formats (market, localization, seo)
 | `/discoverability-review` | Evidence-based market intelligence: keywords, competition, topics, marketplaces, AI discoverability |
 | `/store-reviews` | Legitimate rating acquisition: prompt timing after confirmed value, per-store mechanics, measurement loop |
 | `/telemetry-audit` | Measurement-layer audit: spec-vs-code coverage, privacy gate, transport + analytics verification, M0–M4 maturity |
+| `/product-analytics` | Events → decision-grade metrics: metric dictionary, funnel feasibility under identity constraints, honest dashboards |
 
 ## Measurement layer (`standards/`)
 
@@ -83,8 +84,11 @@ Normative standards for **Telemetry & Growth Engineering** — vendor-neutral, a
 | `event-naming.md` | Naming + property conventions, cardinality budget |
 | `privacy-and-data-minimization.md` | P0 privacy gate — "anonymous ≠ non-identifiable" |
 | `analytics-quality.md` | Three verification states, five quality dimensions |
+| `product-metrics.md` | Metric contract (formula/denominator/window/source/limitations), identity constraint |
+| `growth-metrics.md` | Acquisition→Revenue ladder, stage-gate diagnosis |
+| `funnel-and-cohort-analysis.md` | When funnels/cohorts are honestly computable per identity strategy |
 
-Contracts & evidence: `templates/event-specification.yaml` (canonical event contract), `templates/analytics-audit-report.md`, `examples/devtools-enabler/event-specification.yaml` (first reference implementation — 4 anonymous events, M1→M2).
+Contracts & evidence: `templates/event-specification.yaml` (canonical event contract), `templates/metric-dictionary.yaml`, `templates/dashboard-specification.md`, `templates/analytics-audit-report.md`, `examples/devtools-enabler/event-specification.yaml` (first reference implementation — 4 anonymous events, M1→M2).
 
 ## Non-negotiable rules
 
