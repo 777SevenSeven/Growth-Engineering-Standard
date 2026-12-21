@@ -23,6 +23,9 @@ When this checklist completes, continue to the next repo's checklist — do not 
 - "Get more stars/ratings/reviews" → `/store-reviews`
 - "Is our analytics/telemetry working?" / audit instrumentation / verify events → `/telemetry-audit`
 - "What metrics should we track?" / "how is the product doing?" / dashboards → `/product-analytics` (requires `/telemetry-audit` evidence first)
+- "Where is growth leaking?" / growth review → `/growth-analysis`
+- "Why do users drop at X?" / conversion problems → `/funnel-optimization`
+- "Should we test X?" / "did the change work?" → `/experimentation` (pre-registered contract required)
 
 ## Measurement standards
 

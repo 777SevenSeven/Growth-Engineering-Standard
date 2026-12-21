@@ -71,6 +71,9 @@ templates/ — report formats (market, localization, seo)
 | `/store-reviews` | Legitimate rating acquisition: prompt timing after confirmed value, per-store mechanics, measurement loop |
 | `/telemetry-audit` | Measurement-layer audit: spec-vs-code coverage, privacy gate, transport + analytics verification, M0–M4 maturity |
 | `/product-analytics` | Events → decision-grade metrics: metric dictionary, funnel feasibility under identity constraints, honest dashboards |
+| `/growth-analysis` | Stage-gate bottleneck diagnosis → prioritized growth opportunities |
+| `/funnel-optimization` | Funnel leak diagnosis + smallest-fix prioritization, honest per identity strategy |
+| `/experimentation` | Pre-registered experiments: hypothesis contract, primary + guardrail metrics, recorded decisions |
 
 ## Measurement layer (`standards/`)
 
