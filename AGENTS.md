@@ -22,6 +22,7 @@ When this checklist completes, continue to the next repo's checklist — do not 
 - Keyword/competition/topics/marketplace intelligence → `/discoverability-review`
 - "Get more stars/ratings/reviews" → `/store-reviews`
 - "Is our analytics/telemetry working?" / audit instrumentation / verify events → `/telemetry-audit`
+- "What metrics should we track?" / "how is the product doing?" / dashboards → `/product-analytics` (requires `/telemetry-audit` evidence first)
 
 ## Measurement standards
 
