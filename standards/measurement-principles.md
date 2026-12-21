@@ -23,7 +23,7 @@ Anti-goal: instrumenting "just in case." Every event is a maintenance liability,
 | Pillar | Standard | Question it answers |
 |---|---|---|
 | Telemetry Engineering | `telemetry-architecture.md`, `event-taxonomy.md`, `event-naming.md` | How do interactions become trustworthy events? |
-| Product Analytics | `product-metrics.md`, `funnel-and-cohort-analysis.md` | What do the events mean? |
+| Product Analytics | `product-metrics.md`, `funnel-and-cohort-analysis.md`, `value-delivery.md` | What do the events mean — and what value did the product actually deliver? |
 | Growth Engineering | `growth-metrics.md`, `experimentation.md` | What do we do with what we learn? |
 | Privacy & Trust | `privacy-and-data-minimization.md` | What are we allowed to collect? |
 | Measurement Quality | `analytics-quality.md`, `measurement-governance.md` | Can we believe the numbers? |

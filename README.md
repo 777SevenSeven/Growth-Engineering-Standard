@@ -90,6 +90,7 @@ Normative standards for **Telemetry & Growth Engineering** — vendor-neutral, a
 | `product-metrics.md` | Metric contract (formula/denominator/window/source/limitations), identity constraint |
 | `growth-metrics.md` | Acquisition→Revenue ladder, stage-gate diagnosis |
 | `funnel-and-cohort-analysis.md` | When funnels/cohorts are honestly computable per identity strategy |
+| `value-delivery.md` | Value across breadth/depth/frequency dimensions; outcome-vs-attempt rule; privacy-preserving dimension computation |
 
 Contracts & evidence: `templates/event-specification.yaml` (canonical event contract), `templates/metric-dictionary.yaml`, `templates/dashboard-specification.md`, `templates/analytics-audit-report.md`, `examples/devtools-enabler/event-specification.yaml` (first reference implementation — 4 anonymous events, M1→M2).
 
