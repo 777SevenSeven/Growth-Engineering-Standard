@@ -53,13 +53,33 @@ events:
       n:
         type: "integer"
         required: true
-        note: "wire name 'n'; count of unblocks in this milestone (usually 5)"
+        note: "wire name 'n'; count of unblocks in this milestone (usually 5) — FREQUENCY dimension"
+      b:
+        type: "integer"
+        required: false
+        note: "BREADTH dimension: count of distinct enabledSites at flush time — number only, no hostnames (value-delivery.md §6)"
+        status: "planned"
+      d1:
+        type: "integer"
+        required: false
+        note: "DEPTH dimension: sites with exactly 1 unblock (bucket)"
+        status: "planned"
+      d2_5:
+        type: "integer"
+        required: false
+        note: "DEPTH dimension: sites with 2–5 unblocks (bucket)"
+        status: "planned"
+      d5p:
+        type: "integer"
+        required: false
+        note: "DEPTH dimension: sites with 5+ unblocks (bucket)"
+        status: "planned"
     privacy:
       contains_personal_data: false
       contains_url: false
       contains_page_content: false
       contains_hostname: false
-      note: "no per-site data — recordBlock stays local in storage.local"
+      note: "no per-site data — recordBlock/enabledSites stay local; only aggregate counts/buckets may be emitted (value-delivery.md §6)"
     validation: { test_required: true, duplicate_check: true }
     status: "transport_verified"
     verification_evidence: "same transport path; aggregation logic in background.js telemetryNoteUnblock/Flush"
