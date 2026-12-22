@@ -106,17 +106,112 @@ events:
     status: "implemented"   # code path exists (onboarding.js trackEvent → TRACK_EVENT whitelist); transport shares verified path but event not yet observed end-to-end
     verification_evidence: ""
 
+  # --- Aggregate interaction counters (v8.9.3+) ---
+  # All routed through TRACK_EVENT whitelist → telemetryTrack → same GA4 MP
+  # pipeline. No hostnames, URLs, or per-user identifiers — counts only.
+
+  - name: "popup_opened"
+    category: "engagement"
+    description: "Extension popup opened."
+    trigger: { condition: "popup DOMContentLoaded", once_per: "per_open" }
+    properties: {}
+    privacy: { contains_personal_data: false, contains_url: false, contains_page_content: false, contains_hostname: false }
+    validation: { test_required: true, duplicate_check: true }
+    status: "implemented"
+    verification_evidence: ""
+
+  - name: "protection_toggled"
+    category: "engagement"
+    description: "User toggled site protection on/off from the popup."
+    trigger: { condition: "popup main toggle → doToggle", once_per: "per_action" }
+    properties:
+      s: { type: "string", required: true, note: "wire name 's'; 'on' | 'off'" }
+    privacy: { contains_personal_data: false, contains_url: false, contains_page_content: false, contains_hostname: false }
+    validation: { test_required: true, duplicate_check: true }
+    status: "implemented"
+    verification_evidence: ""
+
+  - name: "extreme_toggled"
+    category: "engagement"
+    description: "User toggled Extreme mode."
+    trigger: { condition: "popup extreme toggle change", once_per: "per_action" }
+    properties:
+      s: { type: "string", required: true, note: "'on' | 'off'" }
+    privacy: { contains_personal_data: false, contains_url: false, contains_page_content: false, contains_hostname: false }
+    validation: { test_required: true, duplicate_check: true }
+    status: "implemented"
+    verification_evidence: ""
+
+  - name: "automode_toggled"
+    category: "engagement"
+    description: "User toggled auto-protect mode."
+    trigger: { condition: "popup automode toggle change", once_per: "per_action" }
+    properties:
+      s: { type: "string", required: true, note: "'on' | 'off'" }
+    privacy: { contains_personal_data: false, contains_url: false, contains_page_content: false, contains_hostname: false }
+    validation: { test_required: true, duplicate_check: true }
+    status: "implemented"
+    verification_evidence: ""
+
+  - name: "site_managed"
+    category: "engagement"
+    description: "User enabled or removed a site in the Managed sites list."
+    trigger: { condition: "site-row action button click", once_per: "per_action" }
+    properties:
+      s: { type: "string", required: true, note: "'enable' | 'remove' — hostname NOT sent" }
+    privacy: { contains_personal_data: false, contains_url: false, contains_page_content: false, contains_hostname: false }
+    validation: { test_required: true, duplicate_check: true }
+    status: "implemented"
+    verification_evidence: ""
+
+  - name: "onboarding_started"
+    category: "activation"
+    description: "First-run onboarding/lifecycle page viewed (onboarding mode)."
+    trigger: { condition: "lifecycle page load, mode=onboarding", once_per: "per_page_view" }
+    properties: {}
+    privacy: { contains_personal_data: false, contains_url: false, contains_page_content: false, contains_hostname: false }
+    validation: { test_required: true, duplicate_check: true }
+    status: "implemented"
+    verification_evidence: ""
+
+  - name: "onboarding_completed"
+    category: "activation"
+    description: "Onboarding page rendered to completion (marked seen)."
+    trigger: { condition: "end of lifecycle page DOMContentLoaded, mode=onboarding", once_per: "per_page_view" }
+    properties: {}
+    privacy: { contains_personal_data: false, contains_url: false, contains_page_content: false, contains_hostname: false }
+    validation: { test_required: true, duplicate_check: true }
+    status: "implemented"
+    verification_evidence: ""
+
+  - name: "whatsnew_opened"
+    category: "engagement"
+    description: "What's-new/lifecycle page viewed in update mode."
+    trigger: { condition: "lifecycle page load, mode=whatsnew", once_per: "per_page_view" }
+    properties: {}
+    privacy: { contains_personal_data: false, contains_url: false, contains_page_content: false, contains_hostname: false }
+    validation: { test_required: true, duplicate_check: true }
+    status: "implemented"
+    verification_evidence: ""
+
+  - name: "review_cta_clicked"
+    category: "conversion"
+    description: "User clicked a store review CTA (rate-store or feedback-store link)."
+    trigger: { condition: "click on rate-store / feedback-store anchors", once_per: "per_click" }
+    properties:
+      s: { type: "string", required: true, note: "wire name 's'; detected store slug: chrome | firefox | edge" }
+    privacy: { contains_personal_data: false, contains_url: false, contains_page_content: false, contains_hostname: false }
+    validation: { test_required: true, duplicate_check: true }
+    status: "implemented"
+    verification_evidence: ""
+
 # Planned — NOT implemented. Each requires decision-use justification before coding.
 planned_events:
   - name: "extension_activated"
     category: "activation"
     description: "First protection enabled on first site — activation anchor for funnel analysis."
     blocker: "with per_batch_random identity, activation rate is not computable per user; would only yield aggregate counts — justify vs. store-side metrics first"
-  - name: "onboarding_completed"
-    category: "activation"
-    description: "Onboarding/lifecycle page completed or dismissed."
-    blocker: "same identity limitation; also low decision value until retention story exists"
-  - name: "managed_site_action"
-    category: "engagement"
-    description: "Aggregate count of enable/remove actions in Managed sites UI."
-    blocker: "decide if it changes any product decision; if yes, emit aggregated count only (no hostnames)"
+  - name: "uninstall_survey_submitted"
+    category: "feedback"
+    description: "Mirror of the uninstall page survey submit as an in-extension event."
+    blocker: "redundant — the uninstall page already emits uninstall_survey via mp/collect + posts to Sheets; an extension-side event cannot fire post-uninstall"
